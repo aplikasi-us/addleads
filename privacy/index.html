@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>AddLeads privacy policy</title>
+  <meta name="description" content="How the AddLeads browser extension handles data: what it reads, what it keeps in your browser, and why it sends data only to your company's Zoho CRM.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='.09' stop-color='%23ff5757'/%3E%3Cstop offset='.73' stop-color='%238c52ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20v-2a6.5 6.5 0 0 1 12-3M18 11v8m-4-4h8'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: Outfit; src: url("../fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root {
+      --bg: #ffffff;
+      --text: #1f2125;
+      --heading: #140f3b;
+      --muted: #5c5f67;
+      --line: #e6e4ec;
+      --soft: #f6f4fa;
+      --link: #6a3cb8;
+      --link-hover: #140f3b;
+      --focus: #6a3cb8;
+      --mark: linear-gradient(89deg, #ff5757 9%, #8c52ff 73%);
+      --font: Outfit, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14112e;
+        --text: #e9e6f2;
+        --heading: #f7f5ff;
+        --muted: #bdb8cc;
+        --line: #332e4d;
+        --soft: #1d1940;
+        --link: #c4a8ff;
+        --link-hover: #ffffff;
+        --focus: #c4a8ff;
+        color-scheme: dark;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    .wrap { max-width: calc(42rem + 32px); margin: 0 auto; padding: 0 16px; }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--link-hover); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+    .skip { position: absolute; left: -9999px; top: 8px; }
+    .skip:focus { left: 16px; background: var(--bg); padding: 6px 10px; z-index: 1; }
+
+    .site-header { padding: 28px 0 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--heading); text-decoration: none; font-weight: 700; font-size: 1.125rem; }
+    .brand:hover { color: var(--heading); }
+    .mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--mark); flex: none; }
+    .mark svg { width: 22px; height: 22px; fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .by { color: var(--muted); font-weight: 400; font-size: 0.9375rem; }
+
+    main { padding: 24px 0 56px; }
+    h1, h2, h3 { color: var(--heading); line-height: 1.25; font-weight: 700; }
+    h1 { font-size: clamp(2rem, 6vw, 2.5rem); margin: 0 0 8px; letter-spacing: -0.01em; }
+    h2 { font-size: 1.375rem; margin: 56px 0 12px; }
+    h3 { font-size: 1.0625rem; margin: 28px 0 6px; font-weight: 600; }
+    p, ul, dl { margin: 0 0 16px; }
+    ul { padding-left: 1.25em; }
+    li + li { margin-top: 6px; }
+    .meta { color: var(--muted); margin: 0 0 28px; }
+    .lead { font-size: 1.1875rem; }
+    strong { font-weight: 600; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 0.9em; }
+
+    .summary { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 28px 0 0; }
+    .summary h2 { margin: 0 0 10px; font-size: 1.125rem; }
+    .summary ul { margin: 0; }
+
+    .toc { margin: 36px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); }
+    .toc h2 { margin: 0 0 10px; font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .toc ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 32px; }
+    .toc li { break-inside: avoid; margin: 0 0 6px; }
+    @media (max-width: 560px) { .toc ul { columns: 1; } }
+
+    .facts { margin: 0 0 16px; }
+    .facts > div { padding: 14px 0; border-top: 1px solid var(--line); }
+    .facts > div:last-child { border-bottom: 1px solid var(--line); }
+    .facts dt { font-weight: 600; color: var(--heading); }
+    .facts dd { margin: 4px 0 0; }
+    .facts .k { color: var(--muted); }
+
+    blockquote { margin: 0 0 16px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); }
+    blockquote p { margin: 0; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9375rem; }
+    .site-footer p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the policy</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 12-3M18 11v8m-4-4h8"/></svg></span>
+        AddLeads <span class="by">by Aplikasi</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <h1>AddLeads privacy policy</h1>
+      <p class="meta">Effective date: 8 December 2026</p>
+
+      <p class="lead">AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM. This page explains what it reads, what it keeps, and where the data goes.</p>
+
+      <section class="summary" aria-labelledby="short">
+        <h2 id="short">The short version</h2>
+        <ul>
+          <li>AddLeads reads profile details only when you press <strong>Read</strong>. When the panel opens, it checks only the profile link against your Zoho.</li>
+          <li>It sends data only to your company's Zoho, over HTTPS.</li>
+          <li>Aplikasi has no server for AddLeads and receives none of your data.</li>
+          <li>No analytics, no ads, and your data is never sold.</li>
+        </ul>
+      </section>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#reads">What AddLeads reads, and when</a></li>
+          <li><a href="#zoho">What goes to your Zoho</a></li>
+          <li><a href="#aplikasi">What Aplikasi receives</a></li>
+          <li><a href="#stored">What is kept in your browser</a></li>
+          <li><a href="#permissions">Permissions and why</a></li>
+          <li><a href="#signout">Signing out</a></li>
+          <li><a href="#delete">Deleting data</a></li>
+          <li><a href="#responsibility">Your part</a></li>
+          <li><a href="#limited-use">Limited Use</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#website">This website</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="who">
+        <h2 id="who">Who we are</h2>
+        <p>AddLeads is published by Aplikasi (KUMPULAN APLIKASI SEMPURNA SDN BHD). In this policy, "we" and "us" mean Aplikasi.</p>
+        <p>AddLeads is not made or endorsed by LinkedIn or Zoho. LinkedIn and Zoho are trademarks of their owners.</p>
+      </section>
+
+      <section aria-labelledby="reads">
+        <h2 id="reads">What AddLeads reads, and when</h2>
+        <p>AddLeads does nothing on a LinkedIn page until you click its icon. It has no standing permission to read LinkedIn pages. Your click gives it access to that one tab only.</p>
+
+        <h3>When the panel opens: the profile link</h3>
+        <p>AddLeads looks at the page address to tell whether the tab shows a profile. This stays in your browser.</p>
+        <p>When you open the panel on a profile and you are signed in, or press <strong>Try again</strong>, AddLeads takes the page address (the profile link) and checks it against your company's Zoho. This shows whether the person is already saved. It does not read the page itself for this check. Your company can turn this check off.</p>
+
+        <h3>When you press Read</h3>
+        <p>AddLeads reads these parts of the profile you have open:</p>
+        <ul>
+          <li>name</li>
+          <li>company</li>
+          <li>current job title, only from the Experience section, and only once LinkedIn has loaded that section (it loads as you scroll, and AddLeads never scrolls for you)</li>
+          <li>location</li>
+          <li>profile link</li>
+        </ul>
+        <p>It does not collect past jobs, the headline, posts, messages or anything from other pages. If a value looks wrong, AddLeads leaves the box blank for you to type. You can check and change every value before you save.</p>
+
+        <h3>When you press Read contact info</h3>
+        <p>AddLeads reads the email and phone number, but only from the Contact info window that you opened yourself on LinkedIn. AddLeads never opens that window for you. Your company can turn this button off.</p>
+
+        <h3>When you run Self-test</h3>
+        <p>Self-test, in the account menu, reads the profile parts of the page the same way as Read, to check that AddLeads still works on it. It shows only which parts were found. The values themselves are not shown or kept.</p>
+
+        <h3>What AddLeads never does on LinkedIn</h3>
+        <ul>
+          <li>It never clicks, scrolls, types or changes anything on the page.</li>
+          <li>It never sends requests to LinkedIn and never opens hidden tabs.</li>
+          <li>It never reads other tabs, and it never reads pages in the background.</li>
+          <li>It works only on profile pages. It does not run on Sales Navigator or Recruiter pages.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="zoho">
+        <h2 id="zoho">What goes to your Zoho</h2>
+        <p>Everything AddLeads sends goes to your company's Zoho account and nowhere else. Zoho holds that data under your company's agreement with Zoho.</p>
+
+        <h3>Sign-in</h3>
+        <p>You sign in with Zoho in a Zoho window. AddLeads never sees your Zoho password. Sign-in starts at accounts.zoho.com, and Zoho then tells AddLeads which Zoho data centre holds your account. From then on, AddLeads talks only to that data centre. The one exception: when you sign in again, AddLeads asks the data centre of your earlier sign-in to end it. If Zoho names an address that is not on AddLeads' fixed list of Zoho addresses, sign-in stops.</p>
+        <p>When you sign in, Zoho asks you to allow AddLeads to read, create and update Leads and Contacts, read Accounts, search records, and read your organisation's users, organisation details and CRM settings. This version uses the read permissions and the permission to create Leads. It does not edit or delete any record in Zoho.</p>
+
+        <h3>Checks before you save</h3>
+        <p>To check whether you can save, AddLeads reads your Zoho organisation ID, your Zoho user name, and the Lead and Contact settings, fields and layouts.</p>
+        <p>To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see. It searches by profile link. After you press Read, and again when you press Save as Lead, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.</p>
+
+        <h3>When you press Save as Lead</h3>
+        <p>AddLeads checks for duplicates once more, then creates one Lead in your Zoho with the values in the form:</p>
+        <ul>
+          <li>first name and last name (by default the full name goes in Last Name, and you can change it in the form)</li>
+          <li>company and job title</li>
+          <li>city, state and country</li>
+          <li>email and phone (or mobile)</li>
+          <li>LinkedIn profile link</li>
+          <li>a Lead Source value set by your company ("LinkedIn" unless your company changes it)</li>
+        </ul>
+        <p>Empty boxes are not sent.</p>
+
+        <h3>How it is sent</h3>
+        <p>Every request uses HTTPS and goes only to the Zoho addresses written into the extension. AddLeads blocks any other address. Your browser's Zoho cookies are not sent with these requests: AddLeads uses only the sign-in token Zoho gave it.</p>
+        <p><strong>Open in Zoho</strong> opens the record in a new tab on your Zoho CRM site.</p>
+      </section>
+
+      <section aria-labelledby="aplikasi">
+        <h2 id="aplikasi">What Aplikasi receives</h2>
+        <p>Nothing. AddLeads has no Aplikasi server, no database, no analytics, no tracking and no remote settings. It does not send anything to Aplikasi.</p>
+        <p>Sign-in uses a Zoho sign-in client that Aplikasi registered with Zoho. The sign-in tokens go straight from Zoho to your browser and never pass through Aplikasi. Your company can choose to use its own Zoho sign-in client instead.</p>
+        <p>If AddLeads cannot read a page, or after a Self-test, the panel offers a <strong>Copy page report</strong> button. The report holds the extension version, the reader version, which parts were found (yes or no), your browser's user agent (browser and system version) and your browser language. It holds no names or contact details. It goes to your clipboard only, and reaches us only if you choose to paste it into an email to us.</p>
+      </section>
+
+      <section aria-labelledby="stored">
+        <h2 id="stored">What is kept in your browser</h2>
+        <p>AddLeads never writes profile details to disk. Here is everything it keeps:</p>
+        <dl class="facts">
+          <div>
+            <dt>Zoho sign-in tokens, your Zoho data centre, organisation ID, Zoho user ID and name</dt>
+            <dd><span class="k">Where:</span> the browser's session storage, which is held in memory and not written to disk.</dd>
+            <dd><span class="k">How long:</span> until you sign out or close the browser, or the extension is updated or turned off.</dd>
+          </div>
+          <div>
+            <dt>The times of recent sign-in token requests (no personal data)</dt>
+            <dd><span class="k">Why:</span> Zoho allows 10 token requests in 10 minutes, so AddLeads counts them to stay under the limit.</dd>
+            <dd><span class="k">Where:</span> session storage. Only the last 10 minutes count. They stay after sign-out and go when the browser closes.</dd>
+          </div>
+          <div>
+            <dt>That you accepted the notice (a version number)</dt>
+            <dd><span class="k">Where:</span> the extension's local storage in your browser.</dd>
+            <dd><span class="k">How long:</span> until you remove the extension.</dd>
+          </div>
+          <div>
+            <dt>How many saves you made today (a number and the date)</dt>
+            <dd><span class="k">Why:</span> AddLeads limits saves per day: 100, unless your company sets another number.</dd>
+            <dd><span class="k">Where:</span> local storage, until you remove the extension. The count starts again each day.</dd>
+          </div>
+          <div>
+            <dt>The details in the form, and matches from Zoho</dt>
+            <dd><span class="k">Where:</span> the panel's memory only.</dd>
+            <dd><span class="k">How long:</span> until you close the panel or sign out. The form also clears after a save.</dd>
+          </div>
+          <div>
+            <dt>Zoho settings, your Zoho user details and the names of record owners</dt>
+            <dd><span class="k">Where:</span> the extension's memory only, so it does not ask Zoho again on every step.</dd>
+            <dd><span class="k">How long:</span> until you sign out, or until Chrome stops the extension's background worker when it is idle.</dd>
+          </div>
+          <div>
+            <dt>Settings from your company's IT team</dt>
+            <dd>If your company manages your browser, it can set options for AddLeads, such as which Zoho organisation is allowed or a daily save limit. AddLeads only reads these settings.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="permissions">
+        <h2 id="permissions">Permissions and why</h2>
+        <dl class="facts">
+          <div>
+            <dt><code>sidePanel</code></dt>
+            <dd>Shows the AddLeads panel beside the page.</dd>
+          </div>
+          <div>
+            <dt><code>activeTab</code></dt>
+            <dd>Lets AddLeads see the tab you clicked the icon on, only after your click, and only that tab.</dd>
+          </div>
+          <div>
+            <dt><code>scripting</code></dt>
+            <dd>Runs the read-only reader on that tab when you press Read, Read contact info or Self-test.</dd>
+          </div>
+          <div>
+            <dt><code>identity</code></dt>
+            <dd>Opens the Zoho sign-in window.</dd>
+          </div>
+          <div>
+            <dt><code>storage</code></dt>
+            <dd>Keeps the stored items listed above, and reads the settings your company's IT team sets.</dd>
+          </div>
+          <div>
+            <dt>Zoho addresses</dt>
+            <dd>The Zoho accounts and API addresses for 10 Zoho data centres. AddLeads uses them to sign you in and to read and save in your Zoho.</dd>
+          </div>
+        </dl>
+        <p>AddLeads asks for no permission on linkedin.com, has no content scripts, and cannot see your browsing history.</p>
+      </section>
+
+      <section aria-labelledby="signout">
+        <h2 id="signout">Signing out</h2>
+        <ul>
+          <li>Choose <strong>Sign out</strong> in the account menu. AddLeads asks Zoho to revoke its access, then clears the sign-in tokens from your browser. If Zoho cannot be reached, the tokens are still cleared.</li>
+          <li>If you sign in again while still signed in, AddLeads asks Zoho to revoke the earlier sign-in.</li>
+          <li>You can also remove AddLeads' access at any time in your Zoho account settings, where Zoho lists the apps connected to your account.</li>
+          <li>If you close the browser without signing out, the browser forgets the tokens. Zoho may still list that sign-in until you remove it in your Zoho account or Zoho retires it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="delete">
+        <h2 id="delete">Deleting data</h2>
+        <ul>
+          <li><strong>In your browser:</strong> remove the extension. Your browser then deletes everything AddLeads kept. Signing out clears the sign-in tokens.</li>
+          <li><strong>In Zoho:</strong> Leads you saved belong to your company. To change or delete them, use Zoho or ask your Zoho admin. Aplikasi has no copy and cannot delete them for you.</li>
+          <li><strong>If your details were saved:</strong> if a company saved your details with AddLeads, ask that company. It holds the record in its own Zoho. Aplikasi does not hold your data.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="responsibility">
+        <h2 id="responsibility">Your part</h2>
+        <p>Save only people you have a lawful business reason to contact. You and your company are responsible for that reason, and for how you use the records in Zoho. The panel shows the same reminder before you start.</p>
+        <p>If a matching person is marked Email Opt Out in Zoho, AddLeads treats them as having asked not to be contacted and does not let you save them.</p>
+        <p>Using browser tools on LinkedIn can go against LinkedIn's User Agreement, and LinkedIn may limit your account.</p>
+      </section>
+
+      <section aria-labelledby="limited-use">
+        <h2 id="limited-use">Limited Use</h2>
+        <blockquote>
+          <p>The use and transfer of information received from this extension adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+        </blockquote>
+        <p>In plain terms, the data AddLeads handles is:</p>
+        <ul>
+          <li>used only to save people to your company's Zoho, the one thing AddLeads does</li>
+          <li>never sold</li>
+          <li>never used for ads</li>
+          <li>never used to decide credit or lending</li>
+          <li>never transferred to anyone, except to your company's own Zoho to provide this feature</li>
+          <li>never read by anyone at Aplikasi, because it never reaches us</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="children">
+        <h2 id="children">Children</h2>
+        <p>AddLeads is a work tool for business users. It is not meant for children.</p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes to this policy</h2>
+        <p>If we change this policy, we will post the new version on this page with a new effective date. If a change affects what AddLeads reads or where data goes, we will also update the notice in the panel, and AddLeads will show it to you again before you continue.</p>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p>Questions about this policy or about AddLeads: <a href="mailto:cares@aplikasi.us">cares@aplikasi.us</a></p>
+      </section>
+
+      <section aria-labelledby="website">
+        <h2 id="website">This website</h2>
+        <p>This page has no cookies, analytics or scripts. GitHub hosts it and may log your IP address when it delivers the page. AddLeads itself never contacts this website.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>AddLeads by Aplikasi. <a href="mailto:cares@aplikasi.us">cares@aplikasi.us</a></p>
+    </div>
+  </footer>
+</body>
+</html>

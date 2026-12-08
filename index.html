@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>AddLeads by Aplikasi</title>
+  <meta name="description" content="AddLeads saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='.09' stop-color='%23ff5757'/%3E%3Cstop offset='.73' stop-color='%238c52ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.5'/%3E%3Cpath d='M2.5 20v-2a6.5 6.5 0 0 1 12-3M18 11v8m-4-4h8'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: Outfit; src: url("fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root {
+      --bg: #ffffff;
+      --text: #1f2125;
+      --heading: #140f3b;
+      --muted: #5c5f67;
+      --line: #e6e4ec;
+      --edge: #d9d7e1;
+      --link: #6a3cb8;
+      --link-hover: #140f3b;
+      --focus: #6a3cb8;
+      --mark: linear-gradient(89deg, #ff5757 9%, #8c52ff 73%);
+      --font: Outfit, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14112e;
+        --text: #e9e6f2;
+        --heading: #f7f5ff;
+        --muted: #bdb8cc;
+        --line: #332e4d;
+        --edge: #49435f;
+        --link: #c4a8ff;
+        --link-hover: #ffffff;
+        --focus: #c4a8ff;
+        color-scheme: dark;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    .wrap { width: 100%; max-width: calc(42rem + 32px); margin: 0 auto; padding: 0 16px; }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--link-hover); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+    main { flex: 1; padding: 72px 0 56px; }
+    .mark { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--mark); margin-bottom: 24px; }
+    .mark svg { width: 30px; height: 30px; fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    h1 { color: var(--heading); font-size: clamp(2.25rem, 8vw, 3rem); line-height: 1.15; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .by { color: var(--muted); margin: 0 0 24px; }
+    .what { font-size: 1.25rem; color: var(--text); margin: 0 0 32px; max-width: 46ch; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin: 0; padding: 0; list-style: none; }
+    .button {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+      border: 1px solid var(--edge); border-radius: 8px;
+      color: var(--heading); font-weight: 600; text-decoration: none;
+    }
+    .button:hover { color: var(--heading); border-color: var(--heading); }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.9375rem; }
+    footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wrap">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 12-3M18 11v8m-4-4h8"/></svg></span>
+      <h1>AddLeads</h1>
+      <p class="by">by Aplikasi</p>
+      <p class="what">Save the LinkedIn profile you have open as a Lead in your company's Zoho CRM.</p>
+      <ul class="links">
+        <li><a class="button" href="privacy/">Privacy policy</a></li>
+        <li><a href="mailto:cares@aplikasi.us">cares@aplikasi.us</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>AddLeads is not made or endorsed by LinkedIn or Zoho.</p>
+    </div>
+  </footer>
+</body>
+</html>
