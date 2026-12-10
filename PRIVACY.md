@@ -1,8 +1,8 @@
 # AddLeads privacy policy
 
-Effective date: 8 December 2026
+Effective date: 10 December 2026
 
-AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM. This page explains what it reads, what it keeps, and where the data goes.
+AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM, or as a Candidate in your company's Zoho Recruit. This page explains what it reads, what it keeps, and where the data goes.
 
 ## The short version
 
@@ -64,22 +64,24 @@ You sign in with Zoho in a Zoho window. AddLeads never sees your Zoho password. 
 
 When you sign in, Zoho asks you to allow AddLeads to read, create and update Leads and Contacts, read Accounts, search records, and read your organisation's users, organisation details and CRM settings. This version uses the read permissions and the permission to create Leads. It does not edit or delete any record in Zoho.
 
+If you pick Zoho Recruit instead, your browser first asks you to let AddLeads reach Zoho Recruit. Zoho then asks you to allow AddLeads to read and create Candidates, search records, and read your organisation's users, organisation details and Candidate fields and layouts. AddLeads asks for one product's permissions at a time: switching product signs you out, and the next sign-in asks only for that product.
+
 ### Checks before you save
 
-To check whether you can save, AddLeads reads your Zoho organisation ID, your Zoho user name, and the Lead and Contact settings, fields and layouts.
+To check whether you can save, AddLeads reads your Zoho organisation ID, your Zoho user name, and the Lead and Contact settings, fields and layouts (in Zoho Recruit, the Candidate fields and layouts).
 
-To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see. It searches by profile link. After you press Read, and again when you press Save as Lead, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.
+To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see (in Zoho Recruit, the Candidates). It searches by profile link. After you press Read, and again when you press Save, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.
 
-### When you press Save as Lead
+### When you press Save as Lead or Save as Candidate
 
-AddLeads checks for duplicates once more, then creates one Lead in your Zoho with the values in the form:
+AddLeads checks for duplicates once more, then creates one Lead (in Zoho Recruit, one Candidate) in your Zoho with the values in the form:
 
 - first name and last name (by default the full name goes in Last Name, and you can change it in the form)
 - company and job title
 - city, state and country
 - email and phone (or mobile)
 - LinkedIn profile link
-- a Lead Source value set by your company ("LinkedIn" unless your company changes it)
+- a Lead Source value set by your company ("LinkedIn" unless your company changes it). In Zoho Recruit this is the Source value, sent only when your Recruit already has it.
 
 Empty boxes are not sent.
 
@@ -87,7 +89,7 @@ Empty boxes are not sent.
 
 Every request uses HTTPS and goes only to the Zoho addresses written into the extension. AddLeads blocks any other address. Your browser's Zoho cookies are not sent with these requests: AddLeads uses only the sign-in token Zoho gave it.
 
-**Open in Zoho** opens the record in a new tab on your Zoho CRM site.
+**Open in Zoho** opens the record in a new tab on your Zoho CRM or Zoho Recruit site.
 
 ## What Aplikasi receives
 
@@ -115,6 +117,9 @@ Where: session storage. Only the last 10 minutes count. They stay after sign-out
 Where: the extension's local storage in your browser.
 
 How long: until you remove the extension.
+
+**Which Zoho product you picked (CRM or Recruit)**
+Where: local storage, until you remove the extension. It is kept only after you pick one.
 
 **How many saves you made today (a number and the date)**
 Why: AddLeads limits saves per day: 100, unless your company sets another number.
@@ -153,6 +158,9 @@ Keeps the stored items listed above, and reads the settings your company's IT te
 
 **Zoho addresses**
 The Zoho accounts and API addresses for 10 Zoho data centres. AddLeads uses them to sign you in and to read and save in your Zoho.
+
+**Zoho Recruit addresses (optional)**
+The Zoho Recruit addresses for the same 10 data centres. AddLeads asks for them only when you pick Zoho Recruit, and your browser shows that request. If you say no, AddLeads keeps working with Zoho CRM. You can remove this access in your browser's extension settings.
 
 AddLeads asks for no permission on linkedin.com, has no content scripts, and cannot see your browsing history.
 
