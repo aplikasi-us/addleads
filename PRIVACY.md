@@ -64,6 +64,10 @@ You sign in with Zoho in a Zoho window. AddLeads never sees your Zoho password. 
 
 When you sign in, Zoho asks you to allow AddLeads to read, create and update Leads and Contacts, read Accounts, search records, and read your organisation's users, organisation details and CRM settings. This version uses the read permissions and the permission to create Leads. It does not edit or delete any record in Zoho.
 
+### Set up Zoho (optional, for Zoho admins)
+
+Setup check can show a **Set up Zoho** button in Zoho CRM. Only a Zoho admin can use it, and only when they press it. It opens a second Zoho sign-in that asks for three permissions: create fields, update fields, and read organisation details. AddLeads uses that sign-in once to add a "LinkedIn URL" field to Leads and Contacts where it is missing, and to add your company's Lead Source value where it is missing. It changes Zoho settings only, never a record. Right after, AddLeads asks Zoho to end that sign-in. It is never stored, and your normal sign-in keeps its own permissions. If the admin picks a different organisation on the Zoho page, nothing changes.
+
 If you pick Zoho Recruit instead, your browser first asks you to let AddLeads reach Zoho Recruit. Zoho then asks you to allow AddLeads to read and create Candidates, search records, and read your organisation's users, organisation details and Candidate fields and layouts. AddLeads asks for one product's permissions at a time: switching product signs you out, and the next sign-in asks only for that product.
 
 ### Checks before you save
@@ -80,7 +84,7 @@ AddLeads checks for duplicates once more, then creates one Lead (in Zoho Recruit
 - company and job title
 - city, state and country
 - email and phone (or mobile)
-- LinkedIn profile link
+- LinkedIn profile link, in your Zoho's LinkedIn field. If Leads has no such field yet, the link goes into Description as one line that starts with "LinkedIn:".
 - a Lead Source value set by your company ("LinkedIn" unless your company changes it). In Zoho Recruit this is the Source value, sent only when your Recruit already has it.
 
 Empty boxes are not sent.
