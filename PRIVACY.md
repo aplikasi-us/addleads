@@ -2,7 +2,7 @@
 
 Effective date: 10 December 2026
 
-AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM, or as a Candidate in your company's Zoho Recruit. This page explains what it reads, what it keeps, and where the data goes.
+AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead or a Contact in your company's Zoho CRM, or as a Candidate in your company's Zoho Recruit. This page explains what it reads, what it keeps, and where the data goes.
 
 ## The short version
 
@@ -76,18 +76,22 @@ To check whether you can save, AddLeads reads your Zoho organisation ID, your Zo
 
 To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see (in Zoho Recruit, the Candidates). It searches by profile link. After you press Read, and again when you press Save, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.
 
-### When you press Save as Lead or Save as Candidate
+### When you press Save as Lead, Save as Contact or Save as Candidate
 
-AddLeads checks for duplicates once more, then creates one Lead (in Zoho Recruit, one Candidate) in your Zoho with the values in the form:
+AddLeads checks for duplicates once more, then creates one Lead or Contact (in Zoho Recruit, one Candidate) in your Zoho with the values in the form. Contact is offered only when you tick it in Settings and your company allows it. By default the values go into these fields:
 
 - first name and last name (by default the full name goes in Last Name, and you can change it in the form)
 - company and job title
 - city, state and country
 - email and phone (or mobile)
-- LinkedIn profile link, in your Zoho's LinkedIn field. If Leads has no such field yet, the link goes into Description as one line that starts with "LinkedIn:".
+- LinkedIn profile link, in your Zoho's LinkedIn field. If the module has no such field yet, the link goes into Description as one line that starts with "LinkedIn:".
 - a Lead Source value set by your company ("LinkedIn" unless your company changes it). In Zoho Recruit this is the Source value, sent only when your Recruit already has it.
 
 Empty boxes are not sent.
+
+In Settings you can change which Zoho field each value goes into, join several values in one field, or leave a value out. AddLeads only offers fields you can edit in Zoho, and never the owner, the source, the status or the email opt out. Settings only moves the values listed above: it never makes AddLeads read anything more from LinkedIn.
+
+For a Contact, AddLeads looks up the company name in the Accounts you can see. If exactly one Account has that name, the Contact is linked to it. Otherwise the Contact is saved without an Account.
 
 ### How it is sent
 
@@ -124,6 +128,16 @@ How long: until you remove the extension.
 
 **Which Zoho product you picked (CRM or Recruit)**
 Where: local storage, until you remove the extension. It is kept only after you pick one.
+
+**Whether you last saved as a Lead or a Contact**
+Where: local storage, until you remove the extension. It is kept only when your Settings offer both.
+
+**Your AddLeads settings: Save to, and which Zoho field each value goes into**
+What: module names, Zoho field names and value names only. Never profile details.
+
+Where: the browser's sync storage. If you turned on sync in your browser, the browser copies these settings to your other signed-in browsers. Aplikasi does not receive them.
+
+How long: until you remove the extension or change them.
 
 **How many saves you made today (a number and the date)**
 Why: AddLeads limits saves per day: 100, unless your company sets another number.
