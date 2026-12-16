@@ -114,7 +114,7 @@
   <main id="content">
     <div class="wrap">
       <h1>AddLeads privacy policy</h1>
-      <p class="meta">Effective date: 8 December 2026</p>
+      <p class="meta">Effective date: 16 December 2026</p>
 
       <p class="lead">AddLeads is a browser extension. It saves the LinkedIn profile you have open as a Lead in your company's Zoho CRM. This page explains what it reads, what it keeps, and where the data goes.</p>
 
@@ -122,6 +122,7 @@
         <h2 id="short">The short version</h2>
         <ul>
           <li>AddLeads reads profile details only when you press <strong>Read</strong>. When the panel opens, it checks only the profile link against your Zoho.</li>
+          <li>If you press <strong>Allow on LinkedIn</strong>, AddLeads also reads the profile or company page you open while its panel is open on that tab. Nothing in the background.</li>
           <li>It sends data only to your company's Zoho, over HTTPS.</li>
           <li>Aplikasi has no server for AddLeads and receives none of your data.</li>
           <li>No analytics, no ads, and your data is never sold.</li>
@@ -156,7 +157,10 @@
 
       <section aria-labelledby="reads">
         <h2 id="reads">What AddLeads reads, and when</h2>
-        <p>AddLeads does nothing on a LinkedIn page until you click its icon. It has no standing permission to read LinkedIn pages. Your click gives it access to that one tab only.</p>
+        <p>AddLeads does nothing on a LinkedIn page until you click its icon. Your click gives it access to that one tab only. It has no standing permission to read LinkedIn pages unless you allow it (see below).</p>
+
+        <h3>If you allow LinkedIn access</h3>
+        <p>The panel shows <strong>Allow on LinkedIn</strong>. If you press it, your browser asks you to let AddLeads read linkedin.com. With that allowed, while the AddLeads panel is open on a tab, AddLeads reads each profile or company page you open in that tab, the same way as pressing Read, and checks it against your Zoho. It reads nothing in other tabs, nothing when the panel is closed, and nothing in the background. What it reads goes nowhere except to your company's Zoho, and only when you press Save. You can remove this access in Settings or in your browser's extension settings. Your company can turn this option off. If you also turn on <strong>Show on the LinkedIn page</strong> in Settings, AddLeads adds its button and a card with its panel to LinkedIn pages. The button reads nothing on the page.</p>
 
         <h3>When the panel opens: the profile link</h3>
         <p>AddLeads looks at the page address to tell whether the tab shows a profile. This stays in your browser.</p>
@@ -167,24 +171,28 @@
         <ul>
           <li>name</li>
           <li>company</li>
-          <li>current job title, only from the Experience section, and only once LinkedIn has loaded that section (it loads as you scroll, and AddLeads never scrolls for you)</li>
+          <li>current job title, only from the Experience section (LinkedIn loads that section as the page scrolls, so Read scrolls the profile down to it and then back to where you were)</li>
           <li>location</li>
           <li>profile link</li>
         </ul>
-        <p>It does not collect past jobs, the headline, posts, messages or anything from other pages. If a value looks wrong, AddLeads leaves the box blank for you to type. You can check and change every value before you save.</p>
+        <p>On a company page, Read takes the company name, website, industry, company size, location and the page link instead.</p>
+        <p>It does not collect past jobs, the headline, posts or anything from other pages. Messages are read only when you press Save chat (below). If a value looks wrong, AddLeads leaves the box blank for you to type. You can check and change every value before you save.</p>
 
-        <h3>When you press Read contact info</h3>
-        <p>AddLeads reads the email and phone number, but only from the Contact info window that you opened yourself on LinkedIn. AddLeads never opens that window for you. Your company can turn this button off.</p>
+        <h3>Email and phone</h3>
+        <p>When you press Read, AddLeads also opens the profile's Contact info window, reads the email and phone number shown there, and closes the window again. If you already opened it yourself, Read uses it as it is. The automatic read with Allow on LinkedIn never opens it. Your company can turn email and phone reading off.</p>
+
+        <h3>When you press Save chat to Zoho</h3>
+        <p>When you open a LinkedIn conversation and press <strong>Save chat to Zoho</strong> (Zoho CRM only), AddLeads reads the messages shown on screen in that conversation: who sent each one, whether you sent or received it, its time and its text. It also reads the other person's name and profile link from the conversation header. Nothing is read from a conversation until you press the button, and AddLeads never types, sends, reacts to or marks anything in your messages. Your company can turn Save chat off.</p>
 
         <h3>When you run Self-test</h3>
         <p>Self-test, in the account menu, reads the profile parts of the page the same way as Read, to check that AddLeads still works on it. It shows only which parts were found. The values themselves are not shown or kept.</p>
 
         <h3>What AddLeads never does on LinkedIn</h3>
         <ul>
-          <li>It never clicks, scrolls, types or changes anything on the page.</li>
+          <li>It never types into or changes anything on the page. The only page actions are the ones Read takes on the profile you have open: scrolling to Experience and back, and opening and closing Contact info.</li>
           <li>It never sends requests to LinkedIn and never opens hidden tabs.</li>
           <li>It never reads other tabs, and it never reads pages in the background.</li>
-          <li>It works only on profile pages. It does not run on Sales Navigator or Recruiter pages.</li>
+          <li>It reads only profile pages, company pages and, when you press Save chat, the conversation you have open. It does not run on Sales Navigator or Recruiter pages.</li>
         </ul>
       </section>
 
@@ -194,27 +202,45 @@
 
         <h3>Sign-in</h3>
         <p>You sign in with Zoho in a Zoho window. AddLeads never sees your Zoho password. Sign-in starts at accounts.zoho.com, and Zoho then tells AddLeads which Zoho data centre holds your account. From then on, AddLeads talks only to that data centre. The one exception: when you sign in again, AddLeads asks the data centre of your earlier sign-in to end it. If Zoho names an address that is not on AddLeads' fixed list of Zoho addresses, sign-in stops.</p>
-        <p>When you sign in, Zoho asks you to allow AddLeads to read, create and update Leads and Contacts, read Accounts, search records, and read your organisation's users, organisation details and CRM settings. This version uses the read permissions and the permission to create Leads. It does not edit or delete any record in Zoho.</p>
-
+        <p>When you sign in, Zoho asks you to allow AddLeads to read, create and update Leads, Contacts and Accounts, to add, read and update notes, to add, read and complete tasks, to read tags, to search records, and to read your organisation's users, organisation details and CRM settings. AddLeads changes a record only when you press a button for it, as described below, and it never deletes a record in Zoho.</p>
+        <h3>Set up Zoho (optional, for Zoho admins)</h3>
+        <p>Setup check can show a <strong>Set up Zoho</strong> button in Zoho CRM. Only a Zoho admin can use it, and only when they press it. It opens a second Zoho sign-in that asks to create fields, update fields and read organisation details. AddLeads uses that sign-in once to add a &ldquo;LinkedIn URL&rdquo; field to Leads and Contacts where it is missing, to add your company's Lead Source value where it is missing. It changes Zoho settings only, never a record. Right after, AddLeads asks Zoho to end that sign-in. It is never stored, and your normal sign-in keeps its own permissions. If the admin picks a different organisation on the Zoho page, nothing changes.</p>
+        <p>If you pick Zoho Recruit instead, your browser first asks you to let AddLeads reach Zoho Recruit. Zoho then asks you to allow AddLeads to read and create Candidates, search records, and read your organisation's users, organisation details and Candidate fields and layouts. AddLeads asks for one product's permissions at a time: switching product signs you out, and the next sign-in asks only for that product.</p>
         <h3>Checks before you save</h3>
-        <p>To check whether you can save, AddLeads reads your Zoho organisation ID, your Zoho user name, and the Lead and Contact settings, fields and layouts.</p>
-        <p>To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see. It searches by profile link. After you press Read, and again when you press Save as Lead, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.</p>
-
-        <h3>When you press Save as Lead</h3>
-        <p>AddLeads checks for duplicates once more, then creates one Lead in your Zoho with the values in the form:</p>
+        <p>To check whether you can save, AddLeads reads your Zoho organisation ID, your Zoho user name, and the Lead and Contact settings, fields and layouts (in Zoho Recruit, the Candidate fields and layouts).</p>
+        <p>To find people who are already in Zoho, AddLeads searches the Leads and Contacts you can see (in Zoho Recruit, the Candidates). It searches by profile link. After you press Read, and again when you press Save, it also searches by email and by name plus company, using the values in the form. Zoho sends back each match's name, owner, status, last change date, whether the person asked not to be contacted and, for a link search, the saved profile link. The panel shows these to you and does not keep them.</p>
+        <h3>When you press Save as Lead, Save as Contact or Save as Candidate</h3>
+        <p>AddLeads checks for duplicates once more, then creates one Lead or Contact (in Zoho Recruit, one Candidate) in your Zoho with the values in the form. Contact is offered only when you tick it in Settings and your company allows it. By default the values go into these fields:</p>
         <ul>
           <li>first name and last name (by default the full name goes in Last Name, and you can change it in the form)</li>
           <li>company and job title</li>
           <li>city, state and country</li>
           <li>email and phone (or mobile)</li>
-          <li>LinkedIn profile link</li>
-          <li>a Lead Source value set by your company ("LinkedIn" unless your company changes it)</li>
+          <li>LinkedIn profile link, in your Zoho's LinkedIn field. If the module has no such field yet, the link goes into Description as one line that starts with &ldquo;LinkedIn:&rdquo;.</li>
+          <li>a Lead Source value set by your company (&ldquo;LinkedIn&rdquo; unless your company changes it). In Zoho Recruit this is the Source value, sent only when your Recruit already has it.</li>
         </ul>
         <p>Empty boxes are not sent.</p>
-
+        <p>In Settings you can change which Zoho field each value goes into, join several values in one field, or leave a value out. AddLeads only offers fields you can edit in Zoho, and never the owner, the source, the status or the email opt out. Settings only moves the values listed above: it never makes AddLeads read anything more from LinkedIn.</p>
+        <p>You can also tick tags from your Zoho's tag list; the ticked tags are added to the new record. Your company can tick some by default.</p>
+        <p>For a Contact, AddLeads searches the Accounts you can see by company name or website and shows you the matches. You pick one, create the company as a new Account, or save the Contact without an Account.</p>
+        <h3>When you press Save on a company page</h3>
+        <p>AddLeads creates one Account in your Zoho with the company name, website, industry, location and the page link. Without a LinkedIn field on Accounts, the link and the company size go into Description. If an Account with the same name or website already exists, AddLeads shows it instead of creating a second one.</p>
+        <h3>When the person is already in Zoho</h3>
+        <p>The panel shows the matching Lead or Contact. Each of these changes that record only when you press its button, and each shows you what will change first:</p>
+        <ul>
+          <li><strong>Link this record</strong> writes the profile link of the page you have open into the record's LinkedIn field. <strong>Unlink</strong> clears it.</li>
+          <li><strong>Update this record</strong> writes the form values you ticked that differ from the record.</li>
+          <li>The match card shows up to five fields your company picked in Settings. You can edit them there.</li>
+          <li>The match card shows the record's last five notes and its open tasks. <strong>Mark done</strong> completes a task.</li>
+          <li><strong>Add note</strong> adds the text you typed as a note on the record. <strong>Add task</strong> adds a task with the subject, due date, priority and owner you chose.</li>
+          <li><strong>Convert</strong> turns a Lead into a Contact and an Account in Zoho, reusing a Contact or Account that already matches. It never creates a Deal.</li>
+        </ul>
+        <p>Notes, tasks and Convert are in Zoho CRM only. In Zoho Recruit, Update this record works on Candidates.</p>
+        <h3>When you press Save chat to Zoho</h3>
+        <p>AddLeads finds the other person in your Zoho Leads or Contacts by their profile link or, if that finds no one, shows you name matches to pick from. It then saves the messages as one note on that Lead or Contact: each message&rsquo;s sender, time and text, and the conversation link as the last line. When you press Save chat again on the same conversation, AddLeads reads that note and adds only the messages it does not hold yet.</p>
         <h3>How it is sent</h3>
         <p>Every request uses HTTPS and goes only to the Zoho addresses written into the extension. AddLeads blocks any other address. Your browser's Zoho cookies are not sent with these requests: AddLeads uses only the sign-in token Zoho gave it.</p>
-        <p><strong>Open in Zoho</strong> opens the record in a new tab on your Zoho CRM site.</p>
+        <p><strong>Open in Zoho</strong> opens the record in a new tab on your Zoho CRM or Zoho Recruit site.</p>
       </section>
 
       <section aria-labelledby="aplikasi">
@@ -230,8 +256,8 @@
         <dl class="facts">
           <div>
             <dt>Zoho sign-in tokens, your Zoho data centre, organisation ID, Zoho user ID and name</dt>
-            <dd><span class="k">Where:</span> the browser's session storage, which is held in memory and not written to disk.</dd>
-            <dd><span class="k">How long:</span> until you sign out or close the browser, or the extension is updated or turned off.</dd>
+            <dd><span class="k">Where:</span> the browser's session storage, held in memory. So you stay signed in after closing Chrome, the same details without the short-lived access token are also kept in the extension's local storage on your computer. Your company can turn this off, and then nothing is written to disk.</dd>
+            <dd><span class="k">How long:</span> until you sign out, AddLeads asks for new Zoho permissions, or the extension is removed.</dd>
           </div>
           <div>
             <dt>The times of recent sign-in token requests (no personal data)</dt>
@@ -242,6 +268,29 @@
             <dt>That you accepted the notice (a version number)</dt>
             <dd><span class="k">Where:</span> the extension's local storage in your browser.</dd>
             <dd><span class="k">How long:</span> until you remove the extension.</dd>
+          </div>
+          <div>
+            <dt>Which Zoho product you picked (CRM or Recruit)</dt>
+            <dd><span class="k">Where:</span> local storage, until you remove the extension. It is kept only after you pick one.</dd>
+          </div>
+          <div>
+            <dt>Which Zoho record you picked for a chat (no name or LinkedIn ID)</dt>
+            <dd><span class="k">Why:</span> so Save chat on the same conversation goes to that record without asking again. AddLeads keeps a one-way code made from your Zoho organisation and the chat's member link, with the record's type (Lead or Contact) and Zoho record number. The code cannot be turned back into the person's name or link.</dd>
+            <dd><span class="k">Where:</span> local storage, at most 500 chats. <span class="k">How long:</span> until you remove the extension, or the record is deleted in Zoho.</dd>
+          </div>
+          <div>
+            <dt>Whether you last saved as a Lead or a Contact</dt>
+            <dd><span class="k">Where:</span> local storage, until you remove the extension. It is kept only when your Settings offer both.</dd>
+          </div>
+          <div>
+            <dt>Your AddLeads settings: Save to, and which Zoho field each value goes into</dt>
+            <dd><span class="k">What:</span> module names, Zoho field names and value names only. Never profile details.</dd>
+            <dd><span class="k">Where:</span> the browser's sync storage. If you turned on sync in your browser, the browser copies these settings to your other signed-in browsers. Aplikasi does not receive them.</dd>
+            <dd><span class="k">How long:</span> until you remove the extension or change them.</dd>
+          </div>
+          <div>
+            <dt>Whether Show on the LinkedIn page is on</dt>
+            <dd><span class="k">Where:</span> local storage, until you remove the extension. It is kept only after you turn the switch on or off.</dd>
           </div>
           <div>
             <dt>How many saves you made today (a number and the date)</dt>
@@ -278,7 +327,7 @@
           </div>
           <div>
             <dt><code>scripting</code></dt>
-            <dd>Runs the read-only reader on that tab when you press Read, Read contact info or Self-test.</dd>
+            <dd>Runs the read-only reader on that tab when you press Read or Self-test, or, with LinkedIn access allowed, when you open a profile or company page in the tab the panel is open on.</dd>
           </div>
           <div>
             <dt><code>identity</code></dt>
@@ -292,8 +341,16 @@
             <dt>Zoho addresses</dt>
             <dd>The Zoho accounts and API addresses for 10 Zoho data centres. AddLeads uses them to sign you in and to read and save in your Zoho.</dd>
           </div>
+          <div>
+            <dt>Zoho Recruit addresses (optional)</dt>
+            <dd>The Zoho Recruit addresses for the same 10 data centres. AddLeads asks for them only when you pick Zoho Recruit, and your browser shows that request. If you say no, AddLeads keeps working with Zoho CRM. You can remove this access in your browser's extension settings.</dd>
+          </div>
+          <div>
+            <dt>LinkedIn (optional)</dt>
+            <dd>linkedin.com, asked only when you press Allow on LinkedIn, and your browser shows that request. AddLeads uses it to see the address of the tab its panel is open on and to read the profile or company page you open there while the panel is open. If you say no, AddLeads works as before: you click its icon and press Read. You can remove this access in Settings or in your browser's extension settings.</dd>
+          </div>
         </dl>
-        <p>AddLeads asks for no permission on linkedin.com, has no content scripts, and cannot see your browsing history.</p>
+        <p>AddLeads cannot see your browsing history. Its only content script is the button from Show on the LinkedIn page, which runs on linkedin.com only after you turn it on, and reads nothing.</p>
       </section>
 
       <section aria-labelledby="signout">
@@ -302,7 +359,7 @@
           <li>Choose <strong>Sign out</strong> in the account menu. AddLeads asks Zoho to revoke its access, then clears the sign-in tokens from your browser. If Zoho cannot be reached, the tokens are still cleared.</li>
           <li>If you sign in again while still signed in, AddLeads asks Zoho to revoke the earlier sign-in.</li>
           <li>You can also remove AddLeads' access at any time in your Zoho account settings, where Zoho lists the apps connected to your account.</li>
-          <li>If you close the browser without signing out, the browser forgets the tokens. Zoho may still list that sign-in until you remove it in your Zoho account or Zoho retires it.</li>
+          <li>Closing the browser does not sign you out: AddLeads keeps the sign-in so you stay signed in (unless your company turned this off, in which case the browser forgets the tokens when it closes). Remove the extension or choose Sign out to end it.</li>
         </ul>
       </section>
 
@@ -310,7 +367,7 @@
         <h2 id="delete">Deleting data</h2>
         <ul>
           <li><strong>In your browser:</strong> remove the extension. Your browser then deletes everything AddLeads kept. Signing out clears the sign-in tokens.</li>
-          <li><strong>In Zoho:</strong> Leads you saved belong to your company. To change or delete them, use Zoho or ask your Zoho admin. Aplikasi has no copy and cannot delete them for you.</li>
+          <li><strong>In Zoho:</strong> records you saved or changed belong to your company. To change or delete them, use Zoho or ask your Zoho admin. Aplikasi has no copy and cannot delete them for you.</li>
           <li><strong>If your details were saved:</strong> if a company saved your details with AddLeads, ask that company. It holds the record in its own Zoho. Aplikasi does not hold your data.</li>
         </ul>
       </section>
